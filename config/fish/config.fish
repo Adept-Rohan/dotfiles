@@ -52,10 +52,11 @@ if status is-interactive
         tmux
     end
 
-    # ── welcome art: first terminal after each login (runtime dir is wiped at logout) ─
-    set -l shown "$XDG_RUNTIME_DIR/welcome-shown"
-    if set -q TMUX; and not test -e $shown; and command -q fastfetch
-        touch $shown
-        fastfetch
+    # ── welcome art: every new terminal = first pane of a fresh tmux session ─
+    # (not on splits or extra tmux windows, and only when the pane is wide enough)
+    if set -q TMUX; and command -q fastfetch; and test $COLUMNS -ge 100
+        if test (tmux display-message -p '#{session_windows}:#{window_panes}') = "1:1"
+            fastfetch
+        end
     end
 end
