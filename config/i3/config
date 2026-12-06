@@ -59,6 +59,7 @@ exec --no-startup-id autotiling
 exec --no-startup-id picom
 exec_always --no-startup-id $scripts/wallpaper.sh
 exec_always --no-startup-id ~/.config/polybar/launch.sh
+exec_always --no-startup-id $scripts/battery.sh --watch
 
 # ── launchers (rofi) ──────────────────────────────────────────────
 ## Launch: terminal
