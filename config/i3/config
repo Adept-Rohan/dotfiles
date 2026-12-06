@@ -79,6 +79,10 @@ bindsym $mod+period exec --no-startup-id rofimoji --action copy
 bindsym $mod+Shift+v exec --no-startup-id copyq toggle
 ## Rofi: wifi menu
 bindsym $mod+n exec --no-startup-id $rofi/wifi.sh
+## Rofi: bluetooth menu
+bindsym $mod+Shift+n exec --no-startup-id $rofi/bluetooth.sh
+## Rofi: audio output / mixer
+bindsym $mod+Shift+a exec --no-startup-id $rofi/audio.sh
 ## Rofi: power menu
 bindsym $mod+Escape exec --no-startup-id $rofi/powermenu.sh
 ## Rofi: power menu
