@@ -4,8 +4,8 @@
 
 pick=$( {
   tmux list-sessions -F '󰆍  #{session_name}' 2>/dev/null
-  zoxide query -l 2>/dev/null | sed "s|^$HOME|~|; s|^|  |"
-} | SHELL=/bin/bash fzf --reverse --no-sort --prompt '  session › ' \
+  zoxide query -l 2>/dev/null | sed "s|^$HOME|~|; s|^|  |"
+} | SHELL=/bin/bash fzf --reverse --no-sort --prompt '  session › ' \
         --color 'bg+:#313244,fg+:#cba6f7,hl:#f38ba8,hl+:#f38ba8,pointer:#cba6f7,prompt:#cba6f7,info:#6c7086,border:#cba6f7' \
         --preview 'p={2..}; p="${p/#\~/$HOME}"; if [ -d "$p" ]; then eza --icons -1 --group-directories-first "$p" 2>/dev/null || ls "$p"; else tmux capture-pane -ep -t "$p"; fi' \
         --preview-window 'right:50%' )

@@ -15,12 +15,12 @@ ssids=$(printf '%s\n' "$rows" | cut -d: -f4- | sed 's/\x1f/:/g')
 labels=$(printf '%s\n' "$rows" | sed 's/\x1f/:/g' | awk -F: '{
     ssid=$4; for (i=5;i<=NF;i++) ssid=ssid ":" $i
     icon = ($2>75)?"󰤨":($2>50)?"󰤥":($2>25)?"󰤢":"󰤟";
-    lock = ($3=="" || $3=="--") ? " " : "";
+    lock = ($3=="" || $3=="--") ? " " : "";
     cur  = ($1=="*") ? "  (connected)" : "";
     printf "%s %s  %s%s\n", icon, lock, ssid, cur }')
 
 idx=$(printf '%s\n%s\n%s\n' "$toggle" "󰒓  Network settings" "$labels" |
-  rofi -dmenu -i -p "  Wi-Fi" -theme-str "$theme" -format i)
+  rofi -dmenu -i -p "󰖩  Wi-Fi" -theme-str "$theme" -format i)
 [ -z "$idx" ] && exit 0
 
 case "$idx" in
@@ -39,7 +39,7 @@ if nmcli -g NAME connection show | grep -Fxq "$ssid"; then
 fi
 
 if [ -n "$security" ] && [ "$security" != "--" ]; then
-  pass=$(rofi -dmenu -password -p "  Password for $ssid" -theme-str 'window { width: 520px; } listview { lines: 0; } mode-switcher { enabled: false; }')
+  pass=$(rofi -dmenu -password -p "  Password for $ssid" -theme-str 'window { width: 520px; } listview { lines: 0; } mode-switcher { enabled: false; }')
   [ -z "$pass" ] && exit 0
   nmcli device wifi connect "$ssid" password "$pass" >/dev/null 2>&1
 else

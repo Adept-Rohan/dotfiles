@@ -16,7 +16,7 @@ entries=$(awk '
 ' "$cfg")
 
 choice=$(printf '%s\n' "$entries" | cut -f1 |
-  rofi -dmenu -i -p "  Keys" -theme-str 'window { width: 760px; } listview { lines: 14; } mode-switcher { enabled: false; }' -format i)
+  rofi -dmenu -i -p "  Keys" -theme-str 'window { width: 760px; } listview { lines: 14; } mode-switcher { enabled: false; }' -format i)
 
 [ -z "$choice" ] && exit 0
 cmd=$(printf '%s\n' "$entries" | sed -n "$((choice + 1))p" | cut -f2)
