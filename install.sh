@@ -29,7 +29,11 @@ warn() { printf '  %s!%s %s\n' "$c_yellow" "$c_off" "$*"; }
 # ── 1. apt packages ───────────────────────────────────────────────
 if [ "$DO_APT" = 1 ]; then
   step "Installing apt packages"
-  sudo apt-get update -qq
+  # a single broken third-party repo (old PPA) must not stop the whole install
+  if ! sudo apt-get update -qq; then
+    warn "apt update reported errors (usually an outdated PPA, see above); continuing"
+    warn "list them with: grep -l . /etc/apt/sources.list.d/*"
+  fi
   sudo apt-get install -y -qq software-properties-common >/dev/null
   sudo add-apt-repository -y universe >/dev/null 2>&1 || true
   mapfile -t pkgs < <(grep -vE '^\s*(#|$)' "$DOTS/packages.txt")
