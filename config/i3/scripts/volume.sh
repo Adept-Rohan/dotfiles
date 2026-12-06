@@ -8,14 +8,14 @@ case "${1:-}" in
   micmute) pactl set-source-mute @DEFAULT_SOURCE@ toggle
            state=$(pactl get-source-mute @DEFAULT_SOURCE@ | awk '{print $2}')
            [ "$state" = yes ] && msg="Microphone muted" || msg="Microphone on"
-           dunstify -a volume -u low -h string:x-dunst-stack-tag:mic "$msg"
+           notify-send -a volume -u low -h string:x-dunst-stack-tag:mic "$msg"
            exit 0 ;;
   *) echo "usage: $0 up|down|mute|micmute" >&2; exit 1 ;;
 esac
 
 vol=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -o '[0-9]*%' | head -1 | tr -d '%')
 if pactl get-sink-mute @DEFAULT_SINK@ | grep -q yes; then
-  dunstify -a volume -u low -h string:x-dunst-stack-tag:volume "󰝟  Muted"
+  notify-send -a volume -u low -h string:x-dunst-stack-tag:volume "󰝟  Muted"
 else
-  dunstify -a volume -u low -h string:x-dunst-stack-tag:volume -h "int:value:$vol" "󰕾  Volume ${vol}%"
+  notify-send -a volume -u low -h string:x-dunst-stack-tag:volume -h "int:value:$vol" "󰕾  Volume ${vol}%"
 fi

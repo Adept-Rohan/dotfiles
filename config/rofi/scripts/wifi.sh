@@ -2,7 +2,7 @@
 # wifi.sh — pick and connect to a Wi-Fi network with nmcli. Asks for a password when needed.
 
 theme='window { width: 520px; } mode-switcher { enabled: false; }'
-notify() { dunstify -a wifi -u low -h string:x-dunst-stack-tag:wifi "$@"; }
+notify() { notify-send -a wifi -u low -h string:x-dunst-stack-tag:wifi "$@"; }
 
 state=$(nmcli -t -f WIFI radio)
 if [ "$state" = "enabled" ]; then toggle="󰖪  Turn Wi-Fi off"; else toggle="󰖩  Turn Wi-Fi on"; fi
