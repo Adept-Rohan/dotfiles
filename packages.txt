@@ -48,6 +48,9 @@ curl
 unzip
 fontconfig
 imagemagick
+python3-pil
+xsecurelock
+mpv
 
 # look
 papirus-icon-theme

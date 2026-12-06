@@ -49,7 +49,7 @@ smart_gaps inverse_outer
 
 # ── autostart ─────────────────────────────────────────────────────
 exec --no-startup-id dex --autostart --environment i3
-exec --no-startup-id xss-lock --transfer-sleep-lock -- $scripts/lock.sh
+exec --no-startup-id xss-lock --transfer-sleep-lock -- $scripts/lock.sh --locker
 exec --no-startup-id nm-applet
 exec --no-startup-id blueman-applet
 exec --no-startup-id dunst
