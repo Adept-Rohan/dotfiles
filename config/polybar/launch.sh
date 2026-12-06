@@ -11,11 +11,11 @@ ADAPTER=$(ls /sys/class/power_supply 2>/dev/null | grep -m1 -E '^(AC|ADP|ACAD)')
 BACKLIGHT=$(ls /sys/class/backlight 2>/dev/null | head -1)
 WLAN=$(ls /sys/class/net 2>/dev/null | grep -m1 '^wl')
 export BAT ADAPTER BACKLIGHT WLAN
-export BAT_MODULE=${BAT:+battery}
-export BL_MODULE=${BACKLIGHT:+backlight}
-if [ -n "$WLAN" ]; then export NET_MODULE=network; else export NET_MODULE=wired; fi
+if [ -n "$WLAN" ]; then net=network; else net=wired; fi
+MODULES_RIGHT="pulseaudio $net bluetooth${BAT:+ battery} powermenu"
+export MODULES_RIGHT
 
 for m in $(polybar --list-monitors | cut -d: -f1); do
-  MONITOR=$m polybar --reload main 2>>"${XDG_RUNTIME_DIR:-/tmp}/polybar-$m.log" &
+  MONITOR=$m polybar --reload main 2>"${XDG_RUNTIME_DIR:-/tmp}/polybar-$m.log" &
 done
 disown -a
