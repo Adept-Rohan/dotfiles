@@ -31,6 +31,7 @@ Because the files are symlinks, editing `~/.config/i3/config` edits the repo. Co
 | `Alt+Enter` / `` Alt+` `` | terminal / dropdown terminal |
 | `Alt+Space` · `Alt+o` · `Alt+d` | apps · windows · run |
 | `Alt+.` · `Alt+Shift+v` · `Alt+n` | emoji · clipboard · Wi-Fi |
+| `Alt+Shift+n` · `Alt+Shift+a` | Bluetooth · sound output |
 | `Alt+Esc` | power menu |
 | `Alt+j k l ;` | focus (Shift = move) |
 | `Alt+- ` / `Alt+Shift+-` | scratchpad show / send |
@@ -39,7 +40,9 @@ Because the files are symlinks, editing `~/.config/i3/config` edits the repo. Co
 
 tmux (prefix `Ctrl+a`): `o` picks a session or any zoxide directory, `S` jumps to the last session, `g` opens a popup shell, `|` and `-` split.
 
-fish: `z <dir>` / `zi` (zoxide), `Ctrl+r` history, `Ctrl+t` files, `Alt+c` dirs (fzf).
+fish: `z <dir>` / `zi` (zoxide), `Ctrl+r` history, `Ctrl+t` files, `Alt+c` dirs (fzf). The first terminal after each login shows the welcome art; `ff` shows it again.
+
+Bar: click Wi-Fi to pick a network (asks for the password), Bluetooth to connect devices, the power icon for lock / suspend / log out / reboot / shut down. Right-click the volume to switch output.
 
 ## Layout
 
