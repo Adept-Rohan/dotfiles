@@ -5,7 +5,7 @@ One theme (Catppuccin Mocha) across the whole desktop, for Ubuntu with i3 on X11
 ## New machine — one command
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/dotfiles/main/bootstrap.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Adept-Rohan/dotfiles/main/bootstrap.sh)
 ```
 
 This installs git, clones the repo to `~/.dotfiles`, and runs `install.sh`. Then log out and pick **i3** at the login screen.
