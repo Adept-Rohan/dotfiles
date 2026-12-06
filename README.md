@@ -42,7 +42,7 @@ tmux (prefix `Ctrl+a`): `o` picks a session or any zoxide directory, `S` jumps t
 
 fish: `z <dir>` / `zi` (zoxide), `Ctrl+r` history, `Ctrl+t` files, `Alt+c` dirs (fzf). The first terminal after each login shows the welcome art; `ff` shows it again.
 
-Bar: click Wi-Fi to pick a network (asks for the password), Bluetooth to connect devices, the power icon for lock / suspend / log out / reboot / shut down. Right-click the volume to switch output.
+Bar: click Wi-Fi to pick a network (asks for the password), Bluetooth to connect devices, the power icon for lock / suspend / log out / reboot / shut down. Volume is on the keyboard keys (with an on-screen popup); `Alt+Shift+a` switches the output.
 
 ## Layout
 

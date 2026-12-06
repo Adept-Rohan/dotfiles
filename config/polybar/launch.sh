@@ -12,7 +12,7 @@ BACKLIGHT=$(ls /sys/class/backlight 2>/dev/null | head -1)
 WLAN=$(ls /sys/class/net 2>/dev/null | grep -m1 '^wl')
 export BAT ADAPTER BACKLIGHT WLAN
 if [ -n "$WLAN" ]; then net=network; else net=wired; fi
-MODULES_RIGHT="pulseaudio $net bluetooth${BAT:+ battery} powermenu"
+MODULES_RIGHT="$net bluetooth${BAT:+ battery} powermenu"
 export MODULES_RIGHT
 
 for m in $(polybar --list-monitors | cut -d: -f1); do

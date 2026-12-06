@@ -11,13 +11,15 @@ connected() { bluetoothctl info "$1" 2>/dev/null | grep -q 'Connected: yes'; }
 paired()    { bluetoothctl info "$1" 2>/dev/null | grep -q 'Paired: yes'; }
 
 if [ "${1:-}" = "--status" ]; then
-  if ! bluetoothctl show >/dev/null 2>&1 || ! bluetoothctl show | grep -q 'Controller'; then
+  # polybar: coloured icon + text
+  item() { printf '%%{T2}%%{F%s}%s%%{F-}%%{T-} %s\n' "$1" "$2" "$3"; }
+  if ! bluetoothctl show 2>/dev/null | grep -q 'Controller'; then
     echo ""                                   # no adapter: hide module
   elif ! powered; then
-    echo "%{F#6c7086}󰂲%{F-}"
+    item "#6c7086" "󰂲" "%%{F#6c7086}Off%%{F-}"
   else
     name=$(bluetoothctl devices Connected 2>/dev/null | head -1 | cut -d' ' -f3-)
-    if [ -n "$name" ]; then echo "%{F#89b4fa}󰂱%{F-} ${name:0:14}"; else echo "%{F#89b4fa}󰂯%{F-}"; fi
+    if [ -n "$name" ]; then item "#89b4fa" "󰂱" "${name:0:14}"; else item "#89b4fa" "󰂯" "On"; fi
   fi
   exit 0
 fi
