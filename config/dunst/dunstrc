@@ -1,64 +1,121 @@
+# dunst — Catppuccin Mocha, colour-coded per app. Animations come from picom.
 [global]
     monitor = 0
     follow = mouse
     origin = top-right
-    offset = (14, 54)
-    width = (260, 380)
-    height = (0, 300)
+    offset = (12, 52)
+    width = (300, 400)
+    height = (0, 320)
     notification_limit = 5
-    gap_size = 8
-    corner_radius = 10
+    gap_size = 10
+    corner_radius = 14
     frame_width = 2
-    padding = 12
-    horizontal_padding = 14
-    text_icon_padding = 12
-    separator_color = frame
+    padding = 14
+    horizontal_padding = 16
+    text_icon_padding = 14
+    separator_height = 0
     sort = yes
     idle_threshold = 120
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = no
 
     font = JetBrainsMono Nerd Font 10
+    line_height = 2
     markup = full
-    format = "<b>%s</b>\n%b"
+    # small grey app name, bold title, body
+    format = "<span size='small' foreground='#7f849c'>%a</span>\n<b><span size='large'>%s</span></b>\n%b"
     alignment = left
+    vertical_alignment = center
     ellipsize = middle
     show_age_threshold = 60
     word_wrap = yes
+    ignore_newline = no
 
-    icon_theme = Papirus-Dark
+    icon_theme = "Papirus-Dark, Adwaita"
     enable_recursive_icon_lookup = true
     icon_position = left
-    min_icon_size = 32
-    max_icon_size = 48
+    min_icon_size = 40
+    max_icon_size = 56
+    icon_corner_radius = 10
 
     progress_bar = true
-    progress_bar_height = 8
+    progress_bar_height = 10
     progress_bar_frame_width = 0
-    progress_bar_min_width = 220
-    progress_bar_max_width = 360
-    progress_bar_corner_radius = 4
-    highlight = "#cba6f7"
+    progress_bar_min_width = 260
+    progress_bar_max_width = 380
+    progress_bar_corner_radius = 5
 
     mouse_left_click = do_action, close_current
     mouse_middle_click = close_all
     mouse_right_click = close_current
 
-    background = "#1e1e2e"
+    # slightly see-through so picom's blur shows behind
+    background = "#1e1e2ef2"
     foreground = "#cdd6f4"
     frame_color = "#cba6f7"
+    highlight = "#cba6f7, #89b4fa"
 
 [urgency_low]
-    frame_color = "#45475a"
-    timeout = 3
+    frame_color = "#585b70"
+    highlight = "#89b4fa, #74c7ec"
+    timeout = 4
 
 [urgency_normal]
-    timeout = 6
+    frame_color = "#cba6f7"
+    highlight = "#cba6f7, #89b4fa"
+    timeout = 7
 
 [urgency_critical]
-    frame_color = "#fab387"
+    background = "#302030f5"
+    frame_color = "#f38ba8"
+    highlight = "#f38ba8, #fab387"
     timeout = 0
 
-# short, format-only popups for the volume / brightness / mic OSD
-[osd]
-    appname = "(volume|brightness|wifi)"
-    format = "%s"
+# ── on-screen displays from the volume / brightness / wifi / bluetooth scripts ──
+# short, title only, coloured per kind, with a gradient progress bar
+[osd_volume]
+    appname = volume
+    format = "<b><span size='large'>%s</span></b>"
+    frame_color = "#fab387"
+    highlight = "#fab387, #f9e2af"
+    new_icon = audio-volume-high
     timeout = 2
+
+[osd_brightness]
+    appname = brightness
+    format = "<b><span size='large'>%s</span></b>"
+    frame_color = "#f9e2af"
+    highlight = "#f9e2af, #fab387"
+    new_icon = display-brightness
+    timeout = 2
+
+[osd_wifi]
+    appname = wifi
+    format = "<b>%s</b>\n%b"
+    frame_color = "#a6e3a1"
+    new_icon = network-wireless
+    timeout = 4
+
+[osd_bluetooth]
+    appname = bluetooth
+    format = "<b>%s</b>\n%b"
+    frame_color = "#89b4fa"
+    new_icon = bluetooth
+    timeout = 4
+
+# ── other apps ──
+[screenshot]
+    appname = flameshot
+    frame_color = "#94e2d5"
+    timeout = 4
+
+[chat]
+    appname = "(Slack|Discord|discord|Telegram|Signal|WhatsApp)"
+    frame_color = "#f5c2e7"
+
+[spotify]
+    appname = "(Spotify|spotify)"
+    frame_color = "#a6e3a1"
+    format = "<span size='small' foreground='#7f849c'>Now playing</span>\n<b>%s</b>\n%b"
+    timeout = 4
