@@ -1,56 +1,123 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# Powerline-style prompt, Catppuccin Mocha:
+#  ╭─ [ adept@Adept ][ ~/Devworks/linux ][ main ][ node ][ 21:53 ]
+#  ╰─❯
 palette = "catppuccin_mocha"
 add_newline = true
+
 format = """
-$directory$git_branch$git_status$python$nodejs$rust$golang$docker_context$cmd_duration
-$character"""
+[╭─](overlay0)\
+[](mauve)\
+$os\
+$username\
+$hostname\
+[](bg:peach fg:mauve)\
+$directory\
+[](fg:peach bg:green)\
+$git_branch\
+$git_status\
+[](fg:green bg:teal)\
+$python\
+$nodejs\
+$rust\
+$golang\
+$docker_context\
+[](fg:teal bg:blue)\
+$time\
+[ ](fg:blue)\
+$cmd_duration\
+$line_break\
+[╰─](overlay0)$character"""
+
+[os]
+disabled = false
+style = "bg:mauve fg:crust"
+format = "[$symbol ]($style)"
+
+[os.symbols]
+Ubuntu = ""
+Linux = ""
+
+[username]
+show_always = true
+style_user = "bg:mauve fg:crust bold"
+style_root = "bg:red fg:crust bold"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bg:mauve fg:crust"
+format = "[@$hostname ]($style)"
+
+[directory]
+style = "bg:peach fg:crust bold"
+format = "[ $path ]($style)[$read_only]($read_only_style)"
+read_only = "󰌾 "
+read_only_style = "bg:peach fg:red"
+truncation_length = 3
+truncation_symbol = "…/"
+home_symbol = "~"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Devworks" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:green fg:crust"
+format = "[ $symbol $branch ]($style)"
+
+[git_status]
+style = "bg:green fg:crust"
+format = "[($all_status$ahead_behind )]($style)"
+
+[python]
+symbol = ""
+style = "bg:teal fg:crust"
+format = "[ $symbol( $version)(\\($virtualenv\\)) ]($style)"
+
+[nodejs]
+symbol = ""
+style = "bg:teal fg:crust"
+format = "[ $symbol( $version) ]($style)"
+
+[rust]
+symbol = ""
+style = "bg:teal fg:crust"
+format = "[ $symbol( $version) ]($style)"
+
+[golang]
+symbol = ""
+style = "bg:teal fg:crust"
+format = "[ $symbol( $version) ]($style)"
+
+[docker_context]
+symbol = ""
+style = "bg:teal fg:crust"
+format = "[ $symbol( $context) ]($style)"
+
+[time]
+disabled = false
+time_format = "%I:%M %p"
+style = "bg:blue fg:crust"
+format = "[  $time ]($style)"
+
+[cmd_duration]
+min_time = 2000
+style = "yellow"
+format = " [took $duration]($style)"
+
+[line_break]
+disabled = false
 
 [character]
 success_symbol = "[❯](bold mauve)"
 error_symbol   = "[❯](bold red)"
 vimcmd_symbol  = "[❮](bold green)"
-
-[directory]
-style = "bold lavender"
-truncation_length = 4
-truncate_to_repo = true
-read_only = " 󰌾"
-
-[git_branch]
-symbol = " "
-style = "bold mauve"
-format = "on [$symbol$branch]($style) "
-
-[git_status]
-style = "peach"
-format = '([$all_status$ahead_behind]($style) )'
-
-[cmd_duration]
-min_time = 2000
-style = "yellow"
-format = "took [$duration]($style) "
-
-[python]
-symbol = " "
-style = "yellow"
-format = '[$symbol$version( \($virtualenv\))]($style) '
-
-[nodejs]
-symbol = " "
-style = "green"
-format = "[$symbol$version]($style) "
-
-[rust]
-symbol = " "
-format = "[$symbol$version]($style) "
-
-[golang]
-symbol = " "
-format = "[$symbol$version]($style) "
-
-[docker_context]
-symbol = " "
 
 [palettes.catppuccin_mocha]
 rosewater = "#f5e0dc"
