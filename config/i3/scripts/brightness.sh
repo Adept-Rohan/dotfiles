@@ -6,4 +6,4 @@ case "${1:-}" in
   *) echo "usage: $0 up|down" >&2; exit 1 ;;
 esac
 pct=$(( $(brightnessctl get) * 100 / $(brightnessctl max) ))
-notify-send -a brightness -u low -h string:x-dunst-stack-tag:brightness -h "int:value:$pct" "󰃠  Brightness ${pct}%"
+notify-send -a brightness -u low -h string:x-dunst-stack-tag:brightness -h "int:value:$pct" "Brightness ${pct}%"

@@ -1,5 +1,7 @@
 # dunst — Catppuccin Mocha, colour-coded per app. Animations come from picom.
 [global]
+    # rule patterns below are POSIX regexes ("a|b" alternatives), not shell globs
+    enable_posix_regex = true
     monitor = 0
     follow = mouse
     origin = top-right
@@ -32,8 +34,10 @@
     word_wrap = yes
     ignore_newline = no
 
-    icon_theme = "Papirus-Dark, Adwaita"
-    enable_recursive_icon_lookup = true
+    # dunst 1.12's theme lookup misses Papirus' scalable status icons, so search
+    # the folders directly (Papirus first, hicolor for apps Papirus lacks)
+    enable_recursive_icon_lookup = false
+    icon_path = /usr/share/icons/Papirus/48x48/status:/usr/share/icons/Papirus/48x48/devices:/usr/share/icons/Papirus/48x48/apps:/usr/share/icons/Papirus/48x48/actions:/usr/share/icons/hicolor/48x48/apps:/usr/share/icons/hicolor/scalable/apps:/usr/share/pixmaps
     icon_position = left
     min_icon_size = 40
     max_icon_size = 56
@@ -75,30 +79,29 @@
 # ── on-screen displays from the volume / brightness / wifi / bluetooth scripts ──
 # short, title only, coloured per kind, with a gradient progress bar
 [osd_volume]
-    appname = volume
+    appname = "^volume$"
     format = "<b><span size='large'>%s</span></b>"
     frame_color = "#fab387"
     highlight = "#fab387, #f9e2af"
-    new_icon = audio-volume-high
     timeout = 2
 
 [osd_brightness]
-    appname = brightness
+    appname = "^brightness$"
     format = "<b><span size='large'>%s</span></b>"
     frame_color = "#f9e2af"
     highlight = "#f9e2af, #fab387"
-    new_icon = display-brightness
+    new_icon = notification-display-brightness-high
     timeout = 2
 
 [osd_wifi]
-    appname = wifi
+    appname = "^wifi$"
     format = "<b>%s</b>\n%b"
     frame_color = "#a6e3a1"
     new_icon = network-wireless
     timeout = 4
 
 [osd_bluetooth]
-    appname = bluetooth
+    appname = "^bluetooth$"
     format = "<b>%s</b>\n%b"
     frame_color = "#89b4fa"
     new_icon = bluetooth
@@ -106,7 +109,7 @@
 
 # ── other apps ──
 [screenshot]
-    appname = flameshot
+    appname = "^flameshot$"
     frame_color = "#94e2d5"
     timeout = 4
 

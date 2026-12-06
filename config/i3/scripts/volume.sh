@@ -15,7 +15,10 @@ esac
 
 vol=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -o '[0-9]*%' | head -1 | tr -d '%')
 if pactl get-sink-mute @DEFAULT_SINK@ | grep -q yes; then
-  notify-send -a volume -u low -h string:x-dunst-stack-tag:volume "󰝟  Muted"
+  notify-send -a volume -u low -i notification-audio-volume-muted -h string:x-dunst-stack-tag:volume "Muted"
 else
-  notify-send -a volume -u low -h string:x-dunst-stack-tag:volume -h "int:value:$vol" "󰕾  Volume ${vol}%"
+  if   [ "$vol" -ge 66 ]; then icon=high
+  elif [ "$vol" -ge 33 ]; then icon=medium
+  else icon=low; fi
+  notify-send -a volume -u low -i "notification-audio-volume-$icon" -h string:x-dunst-stack-tag:volume -h "int:value:$vol" "Volume ${vol}%"
 fi
