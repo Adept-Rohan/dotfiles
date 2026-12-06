@@ -1,0 +1,123 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo.txt",
+    "color": {
+      "1": "38;2;203;166;247",
+      "2": "38;2;245;194;231",
+      "3": "38;2;245;194;231",
+      "4": "38;2;137;180;250",
+      "5": "38;2;116;199;236",
+      "6": "38;2;148;226;213"
+    },
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "width": 14
+    },
+    "color": {
+      "keys": "38;2;203;166;247",
+      "title": "38;2;203;166;247"
+    }
+  },
+  "modules": [
+    "break",
+    {
+      "type": "command",
+      "key": " ",
+      "keyColor": "38;2;203;166;247",
+      "text": "h=$(date +%H); if [ $h -lt 12 ]; then g=\"Good morning\"; elif [ $h -lt 18 ]; then g=\"Good afternoon\"; else g=\"Good evening\"; fi; printf \"\\033[1;38;2;203;166;247m%s, %s\\033[0m  \\033[38;2;108;112;134m%s\\033[0m\" \"$g\" \"$USER\" \"$(date \"+%A, %d %B · %I:%M %p\")\""
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;69;71;90m────────────────────────────────────────────\u001b[0m"
+    },
+    {
+      "type": "os",
+      "key": "󰕈  OS",
+      "keyColor": "38;2;203;166;247",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "kernel",
+      "key": "󰌽  Kernel",
+      "keyColor": "38;2;245;194;231"
+    },
+    {
+      "type": "uptime",
+      "key": "󰅐  Uptime",
+      "keyColor": "38;2;137;180;250"
+    },
+    {
+      "type": "packages",
+      "key": "󰏖  Packages",
+      "keyColor": "38;2;116;199;236"
+    },
+    {
+      "type": "wm",
+      "key": "󰨇  WM",
+      "keyColor": "38;2;148;226;213"
+    },
+    {
+      "type": "terminal",
+      "key": "󰞷  Terminal",
+      "keyColor": "38;2;166;227;161"
+    },
+    {
+      "type": "shell",
+      "key": "󰆍  Shell",
+      "keyColor": "38;2;166;227;161"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;69;71;90m────────────────────────────────────────────\u001b[0m"
+    },
+    {
+      "type": "cpu",
+      "key": "󰻠  CPU",
+      "keyColor": "38;2;250;179;135",
+      "format": "{name} ({cores-logical})"
+    },
+    {
+      "type": "gpu",
+      "key": "󰍹  GPU",
+      "keyColor": "38;2;250;179;135"
+    },
+    {
+      "type": "memory",
+      "key": "󰍛  Memory",
+      "keyColor": "38;2;249;226;175"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊  Disk",
+      "keyColor": "38;2;249;226;175",
+      "folders": "/"
+    },
+    {
+      "type": "battery",
+      "key": "󰁹  Battery",
+      "keyColor": "38;2;166;227;161"
+    },
+    {
+      "type": "localip",
+      "key": "󰩟  Local IP",
+      "keyColor": "38;2;137;180;250",
+      "showIpv6": false,
+      "compact": true
+    },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "circle",
+      "paddingLeft": 2
+    }
+  ]
+}

@@ -45,8 +45,17 @@ if status is-interactive
     alias reload 'source ~/.config/fish/config.fish'
     alias dots 'cd (dirname (dirname (readlink -f ~/.config/fish/config.fish)))'
 
+    alias ff fastfetch
+
     # ── auto-start tmux, only inside kitty (not in VS Code, ttys or ssh) ─
     if not set -q TMUX; and set -q KITTY_WINDOW_ID; and not set -q SSH_CONNECTION
         tmux
+    end
+
+    # ── welcome art: first terminal after each login (runtime dir is wiped at logout) ─
+    set -l shown "$XDG_RUNTIME_DIR/welcome-shown"
+    if set -q TMUX; and not test -e $shown; and command -q fastfetch
+        touch $shown
+        fastfetch
     end
 end
