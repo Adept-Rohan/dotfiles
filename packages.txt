@@ -1,0 +1,55 @@
+# apt packages installed by install.sh — one per line, comments allowed.
+
+# window manager + desktop pieces
+i3
+polybar
+rofi
+rofimoji
+picom
+dunst
+libnotify-bin
+autotiling
+feh
+x11-xserver-utils
+xdotool
+xclip
+numlockx
+dex
+xss-lock
+i3lock
+flameshot
+copyq
+
+# hardware / system
+brightnessctl
+playerctl
+pulseaudio-utils
+pavucontrol
+network-manager-gnome
+blueman
+arandr
+autorandr
+
+# terminal + shell
+kitty
+tmux
+fish
+zoxide
+fzf
+starship
+eza
+bat
+ripgrep
+fd-find
+btop
+fastfetch
+git
+curl
+unzip
+fontconfig
+imagemagick
+
+# look
+papirus-icon-theme
+fonts-noto-color-emoji
+lxappearance

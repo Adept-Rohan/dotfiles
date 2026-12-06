@@ -1,0 +1,82 @@
+/* Catppuccin Mocha — rounded, centered launcher */
+* {
+    base:      #1e1e2e;
+    mantle:    #181825;
+    surface0:  #313244;
+    surface1:  #45475a;
+    overlay0:  #6c7086;
+    text:      #cdd6f4;
+    subtext0:  #a6adc8;
+    mauve:     #cba6f7;
+    red:       #f38ba8;
+
+    font:             "JetBrainsMono Nerd Font 11";
+    background-color: transparent;
+    text-color:       @text;
+    margin:  0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    location:         center;
+    width:            640px;
+    border:           2px;
+    border-color:     @mauve;
+    border-radius:    14px;
+    background-color: @base;
+}
+
+mainbox {
+    padding:  14px;
+    spacing:  12px;
+    children: [ inputbar, message, listview, mode-switcher ];
+}
+
+inputbar {
+    padding:          10px 14px;
+    spacing:          10px;
+    border-radius:    10px;
+    background-color: @surface0;
+    children:         [ prompt, entry ];
+}
+prompt            { text-color: @mauve; font: "JetBrainsMono Nerd Font Bold 11"; }
+entry             { placeholder: "Search…"; placeholder-color: @overlay0; cursor: text; }
+
+message           { padding: 8px 12px; border-radius: 10px; background-color: @mantle; }
+textbox           { text-color: @subtext0; }
+
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: false;
+    scrollbar:    false;
+    spacing:      4px;
+    cycle:        true;
+}
+
+element {
+    padding:       8px 12px;
+    spacing:       12px;
+    border-radius: 10px;
+    cursor:        pointer;
+}
+element normal.normal, element alternate.normal { text-color: @text; }
+element normal.urgent, element alternate.urgent { text-color: @red; }
+element normal.active, element alternate.active { text-color: @mauve; }
+element selected.normal  { background-color: @surface0; text-color: @mauve; }
+element selected.urgent  { background-color: @red;   text-color: @base; }
+element selected.active  { background-color: @mauve; text-color: @base; }
+
+element-icon { size: 24px; cursor: inherit; }
+element-text { vertical-align: 0.5; text-color: inherit; cursor: inherit; }
+
+mode-switcher { spacing: 8px; }
+button {
+    padding:          6px;
+    border-radius:    10px;
+    background-color: @mantle;
+    text-color:       @overlay0;
+    cursor:           pointer;
+}
+button selected { background-color: @surface0; text-color: @mauve; }

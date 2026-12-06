@@ -1,0 +1,26 @@
+configuration {
+    modi:                 "drun,run,window,filebrowser";
+    show-icons:           true;
+    icon-theme:           "Papirus-Dark";
+    terminal:             "kitty";
+    drun-display-format:  "{name}";
+    display-drun:         " Apps";
+    display-run:          " Run";
+    display-window:       " Windows";
+    display-filebrowser:  " Files";
+    window-format:        "{w} · {c} · {t}";
+    matching:             "fuzzy";
+    sort:                 true;
+    sorting-method:       "fzf";
+    case-smart:           true;
+    hover-select:         true;
+    me-select-entry:      "MouseSecondary";
+    me-accept-entry:      "MousePrimary";
+    kb-cancel:            "Escape,Control+g,Control+bracketleft";
+    filebrowser {
+        directories-first: true;
+        sorting-method:    "name";
+    }
+}
+
+@theme "~/.config/rofi/theme.rasi"

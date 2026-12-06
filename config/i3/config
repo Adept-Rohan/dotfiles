@@ -1,0 +1,246 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║  i3 config — Catppuccin Mocha                                ║
+# ║  Press  Alt+F1  (or Alt+/) for a searchable keybinding list  ║
+# ╚══════════════════════════════════════════════════════════════╝
+
+# ── basics ────────────────────────────────────────────────────────
+set $mod Mod1
+set $term kitty
+set $rofi ~/.config/rofi/scripts
+set $scripts ~/.config/i3/scripts
+
+font pango:JetBrainsMono Nerd Font 10
+floating_modifier $mod
+tiling_drag modifier titlebar
+focus_follows_mouse no
+mouse_warping output
+workspace_auto_back_and_forth yes
+focus_on_window_activation smart
+
+# ── look ──────────────────────────────────────────────────────────
+set $rosewater #f5e0dc
+set $mauve     #cba6f7
+set $red       #f38ba8
+set $peach     #fab387
+set $blue      #89b4fa
+set $lavender  #b4befe
+set $text      #cdd6f4
+set $overlay0  #6c7086
+set $surface1  #45475a
+set $surface0  #313244
+set $base      #1e1e2e
+set $mantle    #181825
+set $crust     #11111b
+
+# class                 border     bg         text   indicator  child_border
+client.focused          $mauve     $base      $text  $rosewater $mauve
+client.focused_inactive $surface1  $base      $text  $surface1  $surface1
+client.unfocused        $surface0  $base      $overlay0 $surface0 $surface0
+client.urgent           $peach     $base      $peach $peach     $peach
+client.placeholder      $overlay0  $base      $text  $overlay0  $overlay0
+client.background       $base
+
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders smart
+gaps inner 8
+gaps outer 2
+smart_gaps inverse_outer
+
+# ── autostart ─────────────────────────────────────────────────────
+exec --no-startup-id dex --autostart --environment i3
+exec --no-startup-id xss-lock --transfer-sleep-lock -- $scripts/lock.sh
+exec --no-startup-id nm-applet
+exec --no-startup-id blueman-applet
+exec --no-startup-id dunst
+exec --no-startup-id copyq --start-server
+exec --no-startup-id numlockx on
+exec --no-startup-id autotiling
+exec --no-startup-id picom
+exec_always --no-startup-id $scripts/wallpaper.sh
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+
+# ── launchers (rofi) ──────────────────────────────────────────────
+## Launch: terminal
+bindsym $mod+Return exec $term
+## Launch: dropdown terminal (toggle)
+bindsym $mod+grave exec --no-startup-id $scripts/dropdown.sh
+## Launch: browser
+bindsym $mod+b exec --no-startup-id xdg-open https://
+## Rofi: app launcher
+bindsym $mod+space exec --no-startup-id rofi -show drun
+## Rofi: switch to open window
+bindsym $mod+o exec --no-startup-id rofi -show window
+## Rofi: run command
+bindsym $mod+d exec --no-startup-id rofi -show run
+## Rofi: emoji picker
+bindsym $mod+period exec --no-startup-id rofimoji --action copy
+## Rofi: clipboard history
+bindsym $mod+Shift+v exec --no-startup-id copyq toggle
+## Rofi: wifi menu
+bindsym $mod+n exec --no-startup-id $rofi/wifi.sh
+## Rofi: power menu
+bindsym $mod+Escape exec --no-startup-id $rofi/powermenu.sh
+## Rofi: power menu
+bindsym $mod+Shift+e exec --no-startup-id $rofi/powermenu.sh
+## Rofi: keybinding cheatsheet
+bindsym $mod+F1 exec --no-startup-id $rofi/keybinds.sh
+## Rofi: keybinding cheatsheet
+bindsym $mod+slash exec --no-startup-id $rofi/keybinds.sh
+
+# ── windows ───────────────────────────────────────────────────────
+## Window: close
+bindsym $mod+Shift+q kill
+## Window: close
+bindsym $mod+c kill
+
+## Focus: left / down / up / right
+bindsym $mod+j         focus left
+bindsym $mod+k         focus down
+bindsym $mod+l         focus up
+bindsym $mod+semicolon focus right
+bindsym $mod+Left      focus left
+bindsym $mod+Down      focus down
+bindsym $mod+Up        focus up
+bindsym $mod+Right     focus right
+
+## Move window: left / down / up / right
+bindsym $mod+Shift+j         move left
+bindsym $mod+Shift+k         move down
+bindsym $mod+Shift+l         move up
+bindsym $mod+Shift+semicolon move right
+bindsym $mod+Shift+Left      move left
+bindsym $mod+Shift+Down      move down
+bindsym $mod+Shift+Up        move up
+bindsym $mod+Shift+Right     move right
+
+## Layout: split horizontal
+bindsym $mod+h split h
+## Layout: split vertical
+bindsym $mod+v split v
+## Window: fullscreen
+bindsym $mod+f fullscreen toggle
+## Layout: stacking
+bindsym $mod+s layout stacking
+## Layout: tabbed
+bindsym $mod+w layout tabbed
+## Layout: toggle split
+bindsym $mod+e layout toggle split
+## Window: toggle floating
+bindsym $mod+Shift+space floating toggle
+## Focus: toggle tiling / floating
+bindsym $mod+Tab focus mode_toggle
+## Focus: parent container
+bindsym $mod+a focus parent
+## Window: sticky (follow across workspaces)
+bindsym $mod+Shift+p sticky toggle
+
+## Scratchpad: send window
+bindsym $mod+Shift+minus move scratchpad
+## Scratchpad: show / cycle
+bindsym $mod+minus scratchpad show
+
+## Gaps: toggle on/off
+bindsym $mod+Shift+g exec --no-startup-id $scripts/gaps-toggle.sh
+
+# ── workspaces ────────────────────────────────────────────────────
+set $ws1  "1"
+set $ws2  "2"
+set $ws3  "3"
+set $ws4  "4"
+set $ws5  "5"
+set $ws6  "6"
+set $ws7  "7"
+set $ws8  "8"
+set $ws9  "9"
+set $ws10 "10"
+
+assign [class="kitty"]         number $ws1
+assign [class="Google-chrome"] number $ws2
+assign [class="Code"]          number $ws3
+
+## Workspace: go to N
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+## Workspace: move window to N and follow
+bindsym $mod+Shift+1 move container to workspace number $ws1;  workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2;  workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3;  workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4;  workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5;  workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6;  workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7;  workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8;  workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9;  workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10; workspace number $ws10
+
+## Workspace: next / previous
+bindsym $mod+bracketright workspace next_on_output
+bindsym $mod+bracketleft  workspace prev_on_output
+
+## Workspace: move to other monitor
+bindsym $mod+Shift+bracketright move workspace to output next
+
+# ── system ────────────────────────────────────────────────────────
+## i3: reload config
+bindsym $mod+Shift+c reload
+## i3: restart in place
+bindsym $mod+Shift+r restart
+## System: lock screen
+bindsym $mod+Shift+x exec --no-startup-id $scripts/lock.sh
+## Screenshot: area (flameshot)
+bindsym $mod+Shift+s exec --no-startup-id flameshot gui
+## Screenshot: area (flameshot)
+bindsym Print exec --no-startup-id flameshot gui
+## Screenshot: full screen to ~/Pictures
+bindsym Shift+Print exec --no-startup-id flameshot full -p ~/Pictures
+
+## Media: volume up / down / mute
+bindsym XF86AudioRaiseVolume exec --no-startup-id $scripts/volume.sh up
+bindsym XF86AudioLowerVolume exec --no-startup-id $scripts/volume.sh down
+bindsym XF86AudioMute        exec --no-startup-id $scripts/volume.sh mute
+bindsym XF86AudioMicMute     exec --no-startup-id $scripts/volume.sh micmute
+## Media: play / next / previous
+bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext exec --no-startup-id playerctl next
+bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+## Media: brightness up / down
+bindsym XF86MonBrightnessUp   exec --no-startup-id $scripts/brightness.sh up
+bindsym XF86MonBrightnessDown exec --no-startup-id $scripts/brightness.sh down
+
+# ── resize mode ───────────────────────────────────────────────────
+mode "resize" {
+    bindsym j resize shrink width 10 px or 10 ppt
+    bindsym k resize grow height 10 px or 10 ppt
+    bindsym l resize shrink height 10 px or 10 ppt
+    bindsym semicolon resize grow width 10 px or 10 ppt
+    bindsym Left  resize shrink width 10 px or 10 ppt
+    bindsym Down  resize grow height 10 px or 10 ppt
+    bindsym Up    resize shrink height 10 px or 10 ppt
+    bindsym Right resize grow width 10 px or 10 ppt
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+## Mode: resize (hjkl/arrows, Esc to leave)
+bindsym $mod+r mode "resize"
+
+# ── window rules ──────────────────────────────────────────────────
+for_window [window_role="pop-up|bubble|dialog|task_dialog"] floating enable
+for_window [window_type="dialog"]  floating enable
+for_window [window_type="utility"] floating enable
+for_window [window_type="toolbar"] floating enable
+for_window [window_type="splash"]  floating enable
+for_window [class="(?i)pavucontrol|blueman-manager|nm-connection-editor|arandr|lxappearance|copyq|feh"] floating enable, resize set 900 600, move position center
+for_window [class="flameshot"] floating enable, border none
+for_window [class="dropdown"] floating enable, sticky enable, border pixel 2, resize set 80 ppt 45 ppt, move position center, move scratchpad
+for_window [urgent="latest"] focus
